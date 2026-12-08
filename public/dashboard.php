@@ -1,15 +1,18 @@
 <?php
 declare(strict_types=1);
-// ITCS333 A6 starter — protected dashboard. See README rubric.
+// ITCS333 A6 — protected dashboard.
 session_start();
 
-// TODO: if the user is not logged in, redirect (302) to login.php.
-//       Otherwise greet the user (do NOT display the password).
+// SECURITY CHECK: not logged in -> send to login page (302) and stop
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php');
+    exit();
+}
 ?>
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Dashboard</title></head>
 <body>
   <h1>Dashboard</h1>
-  <p>Welcome.</p>
+  <p>Welcome, <?php echo htmlspecialchars($_SESSION['username']); ?>!</p>
   <p><a href="logout.php">Logout</a></p>
 </body></html>
